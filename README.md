@@ -14,3 +14,6 @@ Phidata is a framework for building multi-modal agents and workflows. Build agen
 
 https://readme.so
 
+## references
+
+https://docs.google.com/document/d/1rsaK53T3Lg5KoGwvf8ukOUvbELRtH-V0LnOIFDxBryE/edit?tab=t.0#heading=h.pxcur8v2qagu
