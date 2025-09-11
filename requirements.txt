@@ -1,0 +1,6 @@
+agno
+python-dotenv
+groq
+openai
+ddgs
+anthropic
