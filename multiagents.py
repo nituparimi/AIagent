@@ -13,31 +13,27 @@ os.environ["GROQ_API_KEY"]=os.getenv("GROQ_API_KEY")
 
 web_agent=Agent(
     name="Web Agent",
-    role="search the web for information",
-    model=Groq(id="qwen-2.5-32b"),
+    role="Search the web for information",
+    model=Groq(id="gemma2-9b-it"),
     tools=[DuckDuckGoTools()],
     instructions="Always include the sources",
-    show_tool_calls=True,
     markdown=True,
 )
 
 finance_agent = Agent(
     name="Finance Agent",
     role="Get financial data",
-    model=OpenAIChat(id="gpt-4o"),
-    tools=[YFinanceTools(stock_price=True, analyst_recommendations=True,stock_fundamentals=True,company_info=True)],
+    model=Groq(id="gemma2-9b-it"),
+    tools=[YFinanceTools()],
     instructions="Use tables to display data",
-    show_tool_calls=True,
     markdown=True,
 )
 
-agent_team=Agent(
-    team=[web_agent,finance_agent],
-    model=Groq(id="qwen-2.5-32b"),
-    instructions=["Always include sources", "Use tables to display data"],
-    show_tool_calls=True,
+multi_agent=Agent(
+    model=Groq(id="gemma2-9b-it"),
+    tools=[DuckDuckGoTools()],
+    instructions="You are a financial analyst. Search for recent stock performance, news, and analysis of Tesla, Nvidia, and Apple. Provide a clear investment recommendation based on current market conditions.",
     markdown=True,
-
 )
 
-agent_team.print_response("Analyze companies like Tesla,NVDA,Apple and suggest which to buy for long term")
+multi_agent.print_response("Search for recent stock performance and news about Tesla, Nvidia, and Apple. Which stock should I buy for maximum profits based on current market conditions?")
